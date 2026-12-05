@@ -10,24 +10,28 @@ O melhor canal de contato é o LinkedIn: https://www.linkedin.com/in/heribertoma
 
 Heriberto estudou Engenharia de Computação na UFPB (Universidade Federal da Paraíba), de 2018 a 2026, com ênfase em IA e Machine Learning. TCC: Biometria Palmar utilizando Rede Neural Siamesa (autenticação visual com deep learning).
 
+## Publicações científicas
+
+- DA SILVA JÚNIOR, Heriberto Márcio; SILVA, Verônica Maria Lima; FREIRE, Carmonizia da Silva; DE BRITO, Alisson Vasconcelos; PRIMO, João Janduy Brasileiro. *Biometrics and Security: Implementation of Siamese Neural Networks for Embedded Systems*. 24th Microelectronics Students Forum (SFORUM 2024) — Chip on the Cliffs, SBMicro / SBC, João Pessoa, 2024, Poster Session I (Poster #6). Link: https://drive.google.com/file/d/1xmVXtG6psCLUHZ4gDB3amui9bh0e07vO/view?usp=drivesdk
+
 ## Experiência atual: Dhauz (hoje parte da Quantum Rise)
 
 Heriberto trabalha atualmente na Dhauz (a empresa onde atua hoje), como Cientista de Dados e Engenheiro de IA desde jun/2024, em regime remoto a partir de Belo Horizonte. A Dhauz é uma consultoria de dados, ciência de dados e IA aplicada, com clientes em saúde, farma, varejo, supply chain e serviços financeiros, e parcerias com AWS, Microsoft Azure, Google Cloud, Snowflake e Databricks.
 
-## Projeto DSS: agente de IA com RAG (cliente internacional)
+## Projeto de agente com RAG (cliente internacional)
 
 Neste projeto Heriberto trabalhou com agentes de IA em produção. Foi responsável pelo ciclo completo, da prova de conceito à produção em escala. Construiu um agente de IA no padrão ReAct com RAG, orquestração de tools e consumo de APIs externas. Criou uma ferramenta de data analytics que converte planilhas do usuário em Parquet e usa DuckDB para o agente executar SQL sobre os dados enviados. Implementou comparação entre arquivos do usuário e a base de conhecimento interna (RAG). Observabilidade e versionamento com Langfuse e MLflow; deploy em Azure (Blob Storage, Service Bus, Azure Functions, Azure Search) e Alibaba Cloud. Tecnologias: LangChain, MongoDB, Redis, Databricks, FastAPI, Docker, CI/CD.
 
 ## Outros projetos de Ciência de Dados e Machine Learning
 
-Além do DSS, Heriberto desenvolveu para clientes, na Dhauz, os projetos a seguir (visão computacional, NLP, forecast, engenharia de dados, segmentação e churn):
+Além do projeto de agente com RAG, Heriberto desenvolveu para clientes, na Dhauz, os projetos a seguir (visão computacional, NLP, forecast, engenharia de dados, segmentação e churn):
 
 - Visão computacional (cliente de logística): contagem automática de itens em caixas com YOLO e Hugging Face.
 - Job Hunter: web crawler e NLP com embeddings (TensorFlow) para mapear concorrência entre empresas.
-- Forecast e BI (Oi/NIO): modelos de churn de fibra óptica com NeuralProphet e XGBoost, e dashboards de demanda técnica.
-- Engenharia de dados (Oi/NIO): pipelines em Databricks e Airflow processando milhões de registros por hora para monitorar KPIs de rede.
-- Segmentação de mercado (Opty): Scikit-learn e Pandas cruzando dados públicos do IBGE e SUS para estimar market share em oftalmologia.
-- Modelo preditivo de churn (TIM): Scikit-learn e Pandas para antecipar cancelamentos.
+- Forecast e BI (cliente de telecom A): modelos de churn de fibra óptica com NeuralProphet e XGBoost, e dashboards de demanda técnica.
+- Engenharia de dados (cliente de telecom A): pipelines em Databricks e Airflow processando milhões de registros por hora para monitorar KPIs de rede.
+- Segmentação de mercado (cliente da área de saúde): Scikit-learn e Pandas cruzando dados públicos do IBGE e SUS para estimar market share em oftalmologia.
+- Modelo preditivo de churn (cliente de telecom B): Scikit-learn e Pandas para antecipar cancelamentos.
 
 Os projetos de cliente são confidenciais; o portfólio recria versões públicas com dados abertos ou sintéticos.
 

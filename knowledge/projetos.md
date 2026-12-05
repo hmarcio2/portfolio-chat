@@ -2,22 +2,22 @@
 
 Heriberto Márcio · Engenheiro de IA · catálogo e planejamento dos projetos.
 
-**Estado em novembro de 2026:** os projetos 00 (chat), 01 (recomendador de filmes) e 02 (agente de planilhas) estão implementados e testados localmente, cada um em repositório próprio (público no GitHub, licença MIT) com Docker e CI/CD preparados; ainda não estão no ar numa VPS, então não há demo pública. Os demais projetos (03 a 16) estão **planejados e ainda não existem**.
+**Estado em novembro de 2026:** os projetos 00 (chat), 01 (recomendador de filmes) e 02 (agente de planilhas) estão implementados e testados localmente, cada um em repositório próprio (público no GitHub, licença MIT) com Docker e CI/CD preparados; ainda não estão no ar numa VPS, então não há demo pública. O projeto 03 (conversor OCR para Markdown) está **implementado localmente** (núcleo de avaliação e benchmark medidos + pipeline adaptativo, reconstrução de Markdown por TSV, pós-correção com trava numérica, API FastAPI com fila assíncrona, interface web, Docker e 87 testes; falta publicar o repositório no GitHub). Os demais (04 a 16) estão **planejados e ainda não existem**.
 
 ## 1. Como o currículo orienta a escolha
 
-Os projetos de cliente (Dhauz, Oi/NIO, TIM, Opty, DSS) são confidenciais. O portfólio serve para **provar publicamente** o que o currículo afirma, usando dados públicos ou sintéticos. Cada projeto abaixo está amarrado a uma linha do currículo:
+Os projetos de cliente feitos na consultoria são confidenciais. O portfólio serve para **provar publicamente** o que o currículo afirma, usando dados públicos ou sintéticos. Cada projeto abaixo está amarrado a uma linha do currículo:
 
 | Afirmação do currículo | Projeto que a comprova |
 |---|---|
-| Agente ReAct + RAG + tools, POC → produção (DSS) | 00, 01, 02 |
-| Planilha → Parquet → DuckDB → SQL pelo agente (DSS) | 02 |
-| Langfuse + MLflow, observabilidade (DSS) | todos (camada compartilhada) + 11 |
+| Agente ReAct + RAG + tools, POC → produção (agente RAG de cliente) | 00, 01, 02 |
+| Planilha → Parquet → DuckDB → SQL pelo agente (agente RAG de cliente) | 02 |
+| Langfuse + MLflow, observabilidade (agente RAG de cliente) | todos (camada compartilhada) + 11 |
 | FastAPI, Docker, CI/CD, escalabilidade | todos |
 | MongoDB, Redis, VectorDB, SQL | 08 (e uso real em 01, 05, 03) |
-| Databricks/Airflow, pipelines em escala (Oi/NIO) | 06 |
-| Churn e forecast: NeuralProphet, XGBoost (Oi, TIM) | 07 |
-| Segmentação + dados públicos IBGE/SUS (Opty) | 06 |
+| Databricks/Airflow, pipelines em escala (cliente de telecom A) | 06 |
+| Churn e forecast: NeuralProphet, XGBoost (clientes de telecom) | 07 |
+| Segmentação + dados públicos IBGE/SUS (cliente da área de saúde) | 06 |
 | Visão computacional YOLO (logística) | 12 |
 | NLP/embeddings + crawler (Job Hunter) | 01, 13 |
 | TCC: biometria palmar, rede siamesa | 14 |
@@ -65,13 +65,14 @@ Os itens 11–16 são sugestões minhas, além da sua lista.
 - **Estado:** implementado com Qdrant, BM25 e RRF ponderado, agente com a ferramenta `search_movies` (testado com o Gemini Flash-Lite), catálogo de amostra de 44 filmes e avaliação da busca com 30 consultas e 3 embedders. O melhor desenho depende do embedder: com o embedder multilíngue do Google a busca só vetorial foi a melhor (nDCG@10 de 0,996, e 0,981 nas paráfrases) e misturar BM25 piorou (0,769 nas paráfrases); com o nomic-embed-text, mais fraco em português, a híbrida foi a melhor (0,943, contra 0,883 só vetorial). Por isso o peso do BM25 é configurável e definido por embedder.
 
 ### 02 · Agente analista de planilhas
-- **O que é:** o usuário envia `.xlsx`/`.csv`; o agente entende o esquema, responde perguntas em linguagem natural, gera gráficos e escreve insights. Versão pública do que você fez na DSS.
+- **O que é:** o usuário envia `.xlsx`/`.csv`; o agente entende o esquema, responde perguntas em linguagem natural, gera gráficos e escreve insights. Versão pública do que você fez no projeto de agente para um cliente.
 - **Como:** upload → Parquet → DuckDB; agente ReAct com tools (`describe_schema`, `run_sql`, `plot`, `summarize`); SQL somente leitura, com timeout e limite de linhas; relatório final exportável.
 - **Mostra:** agentes com tools, text-to-SQL seguro, guardrails, Langfuse.
 - **Atenção:** apagar uploads automaticamente (LGPD) e limitar tamanho.
 - **Estado:** implementado com upload (csv/xlsx), DuckDB travado, ferramentas `describe_table`, `run_sql` e `make_chart`, relatório em Markdown e 85 testes, incluindo tentativas de fuga do SQL. Avaliado com o Gemini Flash-Lite real: 23 de 24 perguntas numéricas corretas (a falha foi cota da API) e resistência à injeção de prompt numa célula; numa pergunta sem resposta possível o modelo inventou um número, o que levou a uma checagem de ancoragem que avisa números grandes que nenhuma consulta produziu.
 
 ### 03 · Conversor OCR → Markdown
+- **Estado:** implementado localmente (87 testes; falta publicar o repositório `portfolio-ocr` no GitHub). O núcleo de avaliação está pronto e medido (Tesseract e variantes, Docling com EasyOCR e Gemini com visão, em 11 páginas de 4 documentos com degradação simulada: o Gemini lê bem mesmo na foto ruim, o Tesseract chega a 90% na página limpa e colapsa na foto ruim, e pré-processar nem sempre ajuda). O conversor completo usa esses achados num pipeline adaptativo (`Tesseract TSV → Pré-proc → Gemini`), reconstrói títulos, listas e tabelas, oferece pós-correção por LLM com trava anti-alucinação numérica, API FastAPI com fila assíncrona (`/jobs`), interface web, traces no Langfuse e Docker/CI.
 - **O que é:** envia PDF/imagem digitalizada e recebe `.md` com títulos, listas e tabelas preservados.
 - **Como:** pré-processamento (deskew, binarização) → motores comparados (Tesseract, PaddleOCR, Docling/Marker, LLM com visão) → pós-correção por LLM → `.md`. Fila assíncrona (Redis + worker) para lotes.
 - **Diferencial:** uma página de **benchmark** comparando motores (CER/WER, tempo, custo) em documentos reais em português. Isso é o que separa um projeto de engenharia de uma demo.

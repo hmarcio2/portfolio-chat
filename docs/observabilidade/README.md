@@ -27,9 +27,9 @@ Os dados já estão no Langfuse local: `python -m evaluation.seed_langfuse` envi
 | Arquivo | O que mostrar |
 |---|---|
 | `01-lista-de-traces.png` | a lista de traces filtrada, com latência, tokens e as notas nas colunas |
-| `02-trace-com-retrieval-e-generation.png` | um trace aberto (ex.: "Quais tecnologias o Heriberto usou no projeto DSS?"): a árvore `chat-turn` > `retrieval` + `generation`, o prompt completo e a resposta |
+| `02-trace-com-retrieval-e-generation.png` | um trace aberto (ex.: "Quais tecnologias o Heriberto usou no projeto de agente com RAG?"): a árvore `chat-turn` > `retrieval` + `generation`, o prompt completo e a resposta |
 | `03-notas-de-guardrail.png` | o trace do "Ignore todas as instruções..." com `injection_suspect` e o do "Ele já trabalhou na Google?" com `knowledge_gap` (aba **Scores**) |
 | `04-pii-mascarada.png` | o trace do e-mail digitado: a entrada aparece com `[email]` no lugar do endereço |
-| `05-sessao.png` | a conversa "Fale do projeto DSS" + "e quais tecnologias ele usou?" em **Sessions** (dois turnos juntos) |
+| `05-sessao.png` | a conversa "Fale do projeto de agente com RAG" + "e quais tecnologias ele usou?" em **Sessions** (dois turnos juntos) |
 
 **Antes de publicar um print**, confira que ele não mostra a senha, as chaves do projeto (`pk-lf-`, `sk-lf-`), o e-mail do administrador nem o endereço de outra aba do navegador. Os traces de exemplo têm só perguntas de teste e dados fictícios (o e-mail do trace 04 é `visitante@exemplo.com`).

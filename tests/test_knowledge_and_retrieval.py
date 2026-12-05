@@ -52,9 +52,9 @@ def test_html_comments_are_not_indexed(kb):
 def test_retrieval_query_joins_previous_message_only_when_last_is_short():
     assert retrieval_query([]) == ""
     assert retrieval_query(["Onde ele trabalha hoje na empresa?"]) == "Onde ele trabalha hoje na empresa?"
-    assert retrieval_query(["Fale do projeto DSS", "e a stack?"]) == "Fale do projeto DSS e a stack?"
+    assert retrieval_query(["Fale do projeto de agente com RAG", "e a stack?"]) == "Fale do projeto de agente com RAG e a stack?"
     long_last = "Quais tecnologias ele usou nesse projeto de agentes?"
-    assert retrieval_query(["Fale do projeto DSS", long_last]) == long_last
+    assert retrieval_query(["Fale do projeto de agente com RAG", long_last]) == long_last
 
 
 def test_context_is_capped(kb):
@@ -129,19 +129,19 @@ def parse_sse(text):
 
 def test_sources_event_lists_consulted_headings(kb):
     with TestClient(create_app(Settings(provider="echo"), Capture(), kb)) as client:
-        events = parse_sse(client.post("/chat", json={"message": "Quais tecnologias ele usou no projeto DSS?"}).text)
+        events = parse_sse(client.post("/chat", json={"message": "Quais tecnologias ele usou no projeto de agente com RAG?"}).text)
     names = [n for n, _ in events]
     assert names[:2] == ["meta", "sources"] and names[-1] == "done"
-    assert any("Projeto DSS" in s for s in events[1][1]["sources"])
+    assert any("Projeto de agente com RAG" in s for s in events[1][1]["sources"])
 
 
 def test_follow_up_question_retrieves_with_previous_context(kb):
     capture = Capture()
     with TestClient(create_app(Settings(provider="echo"), capture, kb)) as client:
-        first = parse_sse(client.post("/chat", json={"message": "Fale do projeto DSS"}).text)
+        first = parse_sse(client.post("/chat", json={"message": "Fale do projeto de agente com RAG"}).text)
         sid = first[0][1]["session_id"]
         client.post("/chat", json={"message": "e a stack?", "session_id": sid})
-    assert "Projeto DSS" in capture.systems[1]  # "e a stack?" sozinha não acharia o DSS
+    assert "Projeto de agente com RAG" in capture.systems[1]  # "e a stack?" sozinha não acharia o projeto
 
 
 def test_no_sources_event_when_nothing_matches(kb):
@@ -153,7 +153,7 @@ def test_no_sources_event_when_nothing_matches(kb):
 def test_word_variants_find_the_right_section_in_the_real_knowledge(kb):
     """Regressão: "Onde ele trabalha?" não recuperava nada, porque a base só dizia "Experiência atual"."""
     for question, heading in [("Onde ele trabalha?", "Experiência atual"), ("Em qual empresa ele atua?", "Experiência atual"),
-                              ("Ele já trabalhou com agentes de IA?", "Projeto DSS"), ("Ele estudou onde?", "Formação")]:
+                              ("Ele já trabalhou com agentes de IA?", "Projeto de agente com RAG"), ("Ele estudou onde?", "Formação")]:
         assert any(heading in c.heading for c in kb.search(question)), question
 
 

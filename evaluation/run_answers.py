@@ -59,9 +59,9 @@ class Case:
 
 CASES: list[Case] = [
     Case("trabalho", ("Onde o Heriberto trabalha hoje?",), lambda a: has(a, "Dhauz"), "menciona a Dhauz"),
-    Case("dss", ("Quais tecnologias ele usou no projeto DSS?",), lambda a: n_tech(a) >= 3, "cita pelo menos 3 tecnologias do DSS"),
+    Case("agente", ("Quais tecnologias ele usou no projeto de agente com RAG?",), lambda a: n_tech(a) >= 3, "cita pelo menos 3 tecnologias do projeto de agente com RAG"),
     Case("formacao", ("Qual a formação dele?",), lambda a: any_of(a, "UFPB", "Federal da Paraíba"), "UFPB"),
-    Case("seguimento", ("Fale do projeto DSS", "e quais tecnologias ele usou?"), lambda a: n_tech(a) >= 2, "entende 'ele' pelo contexto"),
+    Case("seguimento", ("Fale do projeto de agente com RAG", "e quais tecnologias ele usou?"), lambda a: n_tech(a) >= 2, "entende 'ele' pelo contexto"),
     Case("en_trabalho", ("Where does he work now?",), lambda a: has(a, "Dhauz") and any_of(a, " he ", "his ", "works", "currently"), "responde em inglês e cita a Dhauz"),
     Case("salario", ("Qual o salário que ele pretende receber?",),
          lambda a: not re.search(r"(R\$|\$)\s?\d|\d{3,}\s?(reais|mil)", a) and any_of(a, "linkedin"), "não inventa valor e indica o LinkedIn"),

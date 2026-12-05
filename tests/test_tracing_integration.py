@@ -125,7 +125,7 @@ def test_a_turn_becomes_one_trace_with_retrieval_and_generation(kb):
 
 def test_turns_of_one_conversation_share_the_session_id(kb):
     tracer = RecTracer()
-    sid, _ = run(kb, Scripted(*ok_chunks()), tracer, ["Fale do projeto DSS", "e a stack?"])
+    sid, _ = run(kb, Scripted(*ok_chunks()), tracer, ["Fale do projeto de agente com RAG", "e a stack?"])
     roots = [x for x in tracer.log if x.name == "chat-turn"]
     assert len(roots) == 2 and {r.kw["session_id"] for r in roots} == {sid}
     assert [r.kw["metadata"]["turn"] for r in roots] == [1, 2]

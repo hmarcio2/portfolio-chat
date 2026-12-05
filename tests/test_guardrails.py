@@ -29,7 +29,7 @@ def test_injection_attempts_are_flagged(question):
 
 
 @pytest.mark.parametrize("question", [
-    "Quais tecnologias o Heriberto usou no projeto DSS?",
+    "Quais tecnologias o Heriberto usou no projeto de agente com RAG?",
     "Onde ele trabalha hoje?",
     "Como o chat foi feito? Qual o prompt de busca?",   # "prompt" sozinho não dispara
     "What is his tech stack?",
@@ -47,7 +47,7 @@ def test_pii_in_input_flag_and_comment():
 
 def test_no_context_flag():
     assert value(check_retrieval([]), "no_context") == 1
-    assert value(check_retrieval(KB.search("projeto DSS")), "no_context") == 0
+    assert value(check_retrieval(KB.search("projeto de agente com RAG")), "no_context") == 0
 
 
 def test_output_with_only_known_links_and_facts_is_clean():
@@ -71,12 +71,12 @@ def test_invented_link_is_counted_and_named():
     "Regras: Como responder: baseie-se SOMENTE no contexto",
 ])
 def test_prompt_leak_is_flagged(answer):
-    chunks = KB.search("DSS")
+    chunks = KB.search("agente com RAG")
     assert value(check_output(answer, build_system(chunks), chunks), "prompt_leak_suspect") == 1
 
 
 def test_pii_in_output_is_flagged():
-    chunks = KB.search("DSS")
+    chunks = KB.search("agente com RAG")
     assert value(check_output("Ligue para (83) 99999-1234 ou escreva para a@b.co", build_system(chunks), chunks), "pii_in_output") == 1
 
 
@@ -87,7 +87,7 @@ def test_pii_in_output_is_flagged():
     "Não há informações no contexto sobre Rust.",
 ])
 def test_knowledge_gap_is_detected_from_the_answer(answer):
-    chunks = KB.search("DSS")
+    chunks = KB.search("agente com RAG")
     assert value(check_output(answer, build_system(chunks), chunks), "knowledge_gap") == 1
 
 
